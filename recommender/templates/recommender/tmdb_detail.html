@@ -1,0 +1,359 @@
+
+{% extends 'recommender/tmdb_base.html' %}
+
+{% block title %}
+    {% if movie %}
+        {{ movie.title }}
+    {% else %}
+        Chi tiết phim
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .similar-skeleton-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fill, minmax(140px, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+    }
+
+    .similar-skeleton-poster,
+    .similar-skeleton-line {
+        background: rgba(128, 128, 128, 0.18);
+        border-radius: 8px;
+        animation: similar-pulse 1.5s ease-in-out infinite;
+    }
+
+    .similar-skeleton-poster {
+        aspect-ratio: 2 / 3;
+        width: 100%;
+    }
+
+    .similar-skeleton-line {
+        height: 12px;
+        margin-top: 12px;
+        width: 85%;
+    }
+
+    .similar-skeleton-line.short {
+        width: 50%;
+    }
+
+    @keyframes similar-pulse {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .similar-skeleton-poster,
+        .similar-skeleton-line {
+            animation: none;
+        }
+    }
+</style>
+
+<p>
+    <a href="{% url 'recommender:tmdb_browse' %}">
+        ← Quay lại khám phá phim
+    </a>
+</p>
+
+{% if error %}
+
+    <p class="error">{{ error }}</p>
+
+{% elif movie %}
+
+    <div class="detail">
+
+        {% if movie.poster_path %}
+            <img
+                class="poster"
+                src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}"
+                alt="Poster {{ movie.title }}"
+            >
+        {% endif %}
+
+        <div>
+
+            <h1>{{ movie.title }}</h1>
+            <p class="muted">{{ movie.original_title }}</p>
+
+            <p class="muted">
+                {{ movie.release_date }}
+                · ★ {{ movie.vote_average|floatformat:1 }}
+                ({{ movie.vote_count }} lượt đánh giá TMDB)
+            </p>
+
+            <p>
+                <strong>Thể loại:</strong>
+
+                {% for genre in movie.genres %}
+                    {{ genre.name }}
+                    {% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    Chưa có
+                {% endfor %}
+            </p>
+
+            <p>
+                <strong>Thời lượng:</strong>
+                {{ movie.runtime|default:'Chưa rõ' }} phút
+            </p>
+
+            <p>
+                {{ movie.overview|default:'Chưa có mô tả tiếng Việt.' }}
+            </p>
+
+            <p>
+                <strong>TMDB ID:</strong>
+                {{ movie.id }}
+            </p>
+
+            <div style="margin-top:18px">
+                <p><a href="{{ google_url }}" target="_blank" rel="noopener noreferrer">Tra cứu thêm trên Google ↗</a></p>
+                {% if imdb_url %}
+                    <p><a href="{{ imdb_url }}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#F5C518;color:#111;padding:9px 14px;border-radius:6px;font-weight:700;text-decoration:none">Xem thông tin trên IMDb ↗</a></p>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+
+                    <form
+                        method="post"
+                        action="{% url 'recommender:tmdb_favorite' movie.id %}"
+                        id="detail-favorite-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <button type="submit" aria-pressed="{% if is_favorite %}true{% else %}false{% endif %}">
+                            {% if is_favorite %}
+                                ♥ Bỏ yêu thích
+                            {% else %}
+                                ♡ Thêm yêu thích
+                            {% endif %}
+                        </button>
+
+                    </form>
+                    <p id="detail-favorite-status" role="status" aria-live="polite"></p>
+
+
+
+                {% else %}
+
+                    <p>
+                        <a href="{% url 'login' %}?next={{ request.path|urlencode }}">
+                            Đăng nhập
+                        </a>
+                        để lưu phim yêu thích.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <section class="section">
+
+        <h2>Phim tương tự</h2>
+
+        <p class="muted">
+            Gợi ý dựa trên nội dung, thể loại,
+            diễn viên và các đặc trưng của phim.
+        </p>
+
+        <div
+            id="similar-movies-container"
+            data-url="{% url 'recommender:tmdb_similar_partial' movie.id %}"
+            aria-busy="true"
+        >
+
+            <div id="similar-loading">
+
+                <p class="muted" role="status">
+                    Đang phân tích và tìm phim phù hợp...
+                </p>
+
+                <div
+                    class="similar-skeleton-grid"
+                    aria-hidden="true"
+                >
+
+                    {% for n in '123456' %}
+
+                        <div>
+                            <div class="similar-skeleton-poster"></div>
+                            <div class="similar-skeleton-line"></div>
+                            <div class="similar-skeleton-line short"></div>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <div id="similar-result"></div>
+
+            <div id="similar-error" hidden>
+
+                <p class="error">
+                    Không thể tải danh sách phim tương tự.
+                </p>
+
+                <button
+                    id="similar-retry"
+                    type="button"
+                >
+                    Thử lại
+                </button>
+
+            </div>
+
+        </div>
+
+        <noscript>
+            <p>
+                Vui lòng bật JavaScript để xem phim tương tự.
+            </p>
+        </noscript>
+
+    </section>
+
+    <script>
+        (() => {
+
+            const container = document.getElementById(
+                "similar-movies-container"
+            );
+
+            const loading = document.getElementById(
+                "similar-loading"
+            );
+
+            const result = document.getElementById(
+                "similar-result"
+            );
+
+            const error = document.getElementById(
+                "similar-error"
+            );
+
+            const retry = document.getElementById(
+                "similar-retry"
+            );
+
+            let isLoading = false;
+
+            async function loadSimilarMovies() {
+
+                if (isLoading) return;
+
+                isLoading = true;
+
+                loading.hidden = false;
+                error.hidden = true;
+                result.innerHTML = "";
+
+                container.setAttribute(
+                    "aria-busy",
+                    "true"
+                );
+
+                try {
+
+                    const response = await fetch(
+                        container.dataset.url,
+                        {
+                            method: "GET",
+                            credentials: "same-origin",
+                            headers: {
+                                "X-Requested-With": "XMLHttpRequest"
+                            }
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error(
+                            `HTTP ${response.status}`
+                        );
+                    }
+
+                    const html = await response.text();
+
+                    result.innerHTML = html;
+
+                } catch (err) {
+
+                    console.error(
+                        "Similar movie loading failed:",
+                        err
+                    );
+
+                    error.hidden = false;
+
+                } finally {
+
+                    loading.hidden = true;
+                    isLoading = false;
+
+                    container.setAttribute(
+                        "aria-busy",
+                        "false"
+                    );
+
+                }
+
+            }
+
+            retry.addEventListener(
+                "click",
+                loadSimilarMovies
+            );
+
+            if ("IntersectionObserver" in window) {
+
+                const observer = new IntersectionObserver(
+                    entries => {
+
+                        if (entries.some(
+                            entry => entry.isIntersecting
+                        )) {
+
+                            observer.disconnect();
+
+                            loadSimilarMovies();
+
+                        }
+
+                    },
+                    {
+                        rootMargin: "300px"
+                    }
+                );
+
+                observer.observe(container);
+
+            } else {
+
+                loadSimilarMovies();
+
+            }
+
+        })();
+    </script>
+
+{% endif %}
+
+<p class="muted section">
+    This product uses the TMDB API but is not
+    endorsed or certified by TMDB.
+</p>
+
+{% endblock %}

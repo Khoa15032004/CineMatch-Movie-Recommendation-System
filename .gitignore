@@ -1,0 +1,72 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Django
+.django_cache/
+/staticfiles/
+/media/
+logs/
+*.log
+
+# Database
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+verification_report.txt
+
+# Old model artifacts
+/models/
+/models_*/
+*.pkl
+*.parquet
+*.npy
+
+# Datasets
+*.csv
+
+# Keep evaluation results
+!/evaluation_results/**/*.csv
+
+# Private evaluation snapshots
+evaluation_snapshot*.json
+
+# Backup files
+*.zip
+*.bak
+*.tmp

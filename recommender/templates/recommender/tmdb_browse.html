@@ -1,0 +1,259 @@
+
+{% extends 'recommender/tmdb_base.html' %}
+
+{% block title %}
+Khám phá phim TMDB
+{% endblock %}
+
+{% block content %}
+
+<style>
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.pagination a,
+.pagination .current {
+    padding: 8px 13px;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    background: #1e293b;
+}
+
+.pagination a:hover {
+    background: #334155;
+    text-decoration: none;
+}
+
+.pagination .current {
+    background: #6366f1;
+    border-color: #6366f1;
+    color: white;
+    font-weight: bold;
+}
+
+.pagination-info {
+    text-align: center;
+    margin-top: 12px;
+}
+</style>
+
+<h1>Khám phá thế giới điện ảnh</h1>
+
+<p class="muted">
+    Dữ liệu phim từ TMDB API.
+    Không cần đăng nhập để tìm kiếm.
+</p>
+
+<form method="get" class="form">
+
+    <div class="search-autocomplete" data-url="{% url 'recommender:search_suggestions' %}">
+    <input
+        id="movie-search-input"
+        autocomplete="off"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="movie-search-list"
+        name="q"
+        value="{{ query }}"
+        maxlength="120"
+        placeholder="Nhập tên phim..."
+        aria-label="Tên phim"
+    >
+
+    <div id="movie-search-list" role="listbox" aria-label="Phim gợi ý" hidden></div>
+    </div>
+
+    <select name="genre" aria-label="Thể loại">
+
+        <option value="">Mọi thể loại</option>
+
+        {% for g in genres %}
+            <option
+                value="{{ g.id }}"
+                {% if selected_genre == g.id|stringformat:'s' %}
+                    selected
+                {% endif %}
+            >
+                {{ g.name }}
+            </option>
+        {% endfor %}
+
+    </select>
+
+    <input
+        name="year"
+        value="{{ year }}"
+        type="number"
+        min="1900"
+        max="2100"
+        placeholder="Năm"
+        style="flex:0 1 100px"
+        aria-label="Năm"
+    >
+
+    <button type="submit">Tìm phim</button>
+
+    <a
+        href="{% url 'recommender:tmdb_browse' %}"
+        style="align-self:center"
+    >
+        Xóa lọc
+    </a>
+
+</form>
+
+{% if query and selected_genre or query and year %}
+    <p class="muted">
+        Khi nhập tên phim, bộ lọc thể loại/năm
+        sẽ không áp dụng.
+        Hãy xóa tên phim để sử dụng bộ lọc.
+    </p>
+{% endif %}
+
+{% if error %}
+
+    <p class="error">{{ error }}</p>
+
+{% else %}
+
+    {% if trending %}
+
+        <h2>🔥 Thịnh hành tuần này</h2>
+
+        {% include 'recommender/tmdb_cards.html' with films=trending %}
+
+    {% endif %}
+
+    <section class="section">
+
+        {% if mode == 'search' %}
+
+            <h2>Kết quả tìm kiếm: {{ query }}</h2>
+
+            <p class="muted">
+                Tìm thấy {{ total_results }} phim phù hợp
+                trong danh sách kết quả.
+            </p>
+
+        {% elif mode == 'discover' %}
+
+            <h2>Phim theo bộ lọc</h2>
+
+        {% else %}
+
+            <h2>Phim phổ biến</h2>
+
+        {% endif %}
+
+        {% if movies %}
+
+            {% include 'recommender/tmdb_cards.html' with films=movies %}
+
+        {% else %}
+
+            <p class="muted">
+                Không tìm thấy phim phù hợp.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    {% if has_previous or has_next %}
+
+        <div class="pagination" role="navigation"
+             aria-label="Phân trang">
+
+            {% if has_previous %}
+
+                <a href="?q={{ query|urlencode }}&amp;genre={{ selected_genre }}&amp;year={{ year }}&amp;page=1">
+                    « Đầu
+                </a>
+
+                <a href="?q={{ query|urlencode }}&amp;genre={{ selected_genre }}&amp;year={{ year }}&amp;page={{ page|add:'-1' }}">
+                    ‹ Trước
+                </a>
+
+            {% endif %}
+
+            {% if mode == 'search' %}
+
+                {% for p in page_range %}
+
+                    {% if p == page_ellipsis %}
+
+                        <span>…</span>
+
+                    {% elif p == page %}
+
+                        <span class="current"
+                              aria-current="page">
+                            {{ p }}
+                        </span>
+
+                    {% else %}
+
+                        <a href="?q={{ query|urlencode }}&amp;genre={{ selected_genre }}&amp;year={{ year }}&amp;page={{ p }}">
+                            {{ p }}
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% else %}
+
+                <span class="current"
+                      aria-current="page">
+                    {{ page }}
+                </span>
+
+            {% endif %}
+
+            {% if has_next %}
+
+                <a href="?q={{ query|urlencode }}&amp;genre={{ selected_genre }}&amp;year={{ year }}&amp;page={{ page|add:'1' }}">
+                    Tiếp ›
+                </a>
+
+                <a href="?q={{ query|urlencode }}&amp;genre={{ selected_genre }}&amp;year={{ year }}&amp;page={{ total_pages }}">
+                    Cuối »
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+    {% if movies %}
+
+        <p class="muted pagination-info">
+
+            {% if mode == 'search' %}
+
+                Hiển thị
+                {{ page_obj.start_index }}–{{ page_obj.end_index }}
+                / {{ total_results }} phim
+                ·
+
+            {% endif %}
+
+            Trang {{ page }}/{{ total_pages }}
+
+        </p>
+
+    {% endif %}
+
+{% endif %}
+
+<p class="muted section">
+    This product uses the TMDB API but is not
+    endorsed or certified by TMDB.
+</p>
+
+{% endblock %}

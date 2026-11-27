@@ -1,0 +1,193 @@
+{
+  "quick": false,
+  "extended": true,
+  "seeds": [
+    42,
+    123,
+    2026,
+    3407,
+    5678
+  ],
+  "stats": [
+    {
+      "scenario": "main",
+      "seed": 42,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 790,
+      "eligible_users": 50,
+      "trials": 790,
+      "density": 0.079,
+      "excluded_reasons": {},
+      "min_candidates": 181
+    },
+    {
+      "scenario": "main",
+      "seed": 123,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 753,
+      "eligible_users": 50,
+      "trials": 753,
+      "density": 0.0753,
+      "excluded_reasons": {},
+      "min_candidates": 181
+    },
+    {
+      "scenario": "main",
+      "seed": 2026,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 715,
+      "eligible_users": 50,
+      "trials": 715,
+      "density": 0.0715,
+      "excluded_reasons": {},
+      "min_candidates": 181
+    },
+    {
+      "scenario": "main",
+      "seed": 3407,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 783,
+      "eligible_users": 50,
+      "trials": 783,
+      "density": 0.0783,
+      "excluded_reasons": {},
+      "min_candidates": 181
+    },
+    {
+      "scenario": "main",
+      "seed": 5678,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 787,
+      "eligible_users": 50,
+      "trials": 787,
+      "density": 0.0787,
+      "excluded_reasons": {},
+      "min_candidates": 181
+    },
+    {
+      "scenario": "sparse",
+      "seed": 42,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 344,
+      "eligible_users": 50,
+      "trials": 344,
+      "density": 0.0344,
+      "excluded_reasons": {},
+      "min_candidates": 192
+    },
+    {
+      "scenario": "sparse",
+      "seed": 123,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 339,
+      "eligible_users": 50,
+      "trials": 339,
+      "density": 0.0339,
+      "excluded_reasons": {},
+      "min_candidates": 192
+    },
+    {
+      "scenario": "sparse",
+      "seed": 2026,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 357,
+      "eligible_users": 50,
+      "trials": 357,
+      "density": 0.0357,
+      "excluded_reasons": {},
+      "min_candidates": 192
+    },
+    {
+      "scenario": "sparse",
+      "seed": 3407,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 361,
+      "eligible_users": 50,
+      "trials": 361,
+      "density": 0.0361,
+      "excluded_reasons": {},
+      "min_candidates": 192
+    },
+    {
+      "scenario": "sparse",
+      "seed": 5678,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 335,
+      "eligible_users": 50,
+      "trials": 335,
+      "density": 0.0335,
+      "excluded_reasons": {},
+      "min_candidates": 192
+    },
+    {
+      "scenario": "dense",
+      "seed": 42,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 1290,
+      "eligible_users": 50,
+      "trials": 1290,
+      "density": 0.129,
+      "excluded_reasons": {},
+      "min_candidates": 171
+    },
+    {
+      "scenario": "dense",
+      "seed": 123,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 1311,
+      "eligible_users": 50,
+      "trials": 1311,
+      "density": 0.1311,
+      "excluded_reasons": {},
+      "min_candidates": 171
+    },
+    {
+      "scenario": "dense",
+      "seed": 2026,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 1316,
+      "eligible_users": 50,
+      "trials": 1316,
+      "density": 0.1316,
+      "excluded_reasons": {},
+      "min_candidates": 171
+    },
+    {
+      "scenario": "dense",
+      "seed": 3407,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 1304,
+      "eligible_users": 50,
+      "trials": 1304,
+      "density": 0.1304,
+      "excluded_reasons": {},
+      "min_candidates": 171
+    },
+    {
+      "scenario": "dense",
+      "seed": 5678,
+      "users": 50,
+      "catalog": 200,
+      "favorites": 1307,
+      "eligible_users": 50,
+      "trials": 1307,
+      "density": 0.1307,
+      "excluded_reasons": {},
+      "min_candidates": 171
+    }
+  ]
+}

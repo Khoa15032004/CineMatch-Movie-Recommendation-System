@@ -1,0 +1,1 @@
+{% extends 'recommender/tmdb_base.html' %}{% block title %}{{ error_title }}{% endblock %}{% block content %}<div class="panel"><h1>{{ error_title }}</h1><p>{{ error_message }}</p><a href="{% url 'recommender:main' %}">Về trang chủ</a></div>{% endblock %}

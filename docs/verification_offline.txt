@@ -1,0 +1,203 @@
+V6.0 verification: quick
+Legacy offline tests retired; tests_v52, tests_evaluation and tests_recommendation not included; historical contracts require review.
+check: PASS (1.17s)
+System check identified no issues (0 silenced).
+
+test: PASS (1.47s)
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 81 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, recommender, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying recommender.0001_initial... OK
+  Applying recommender.0002_favorite_search_history... OK
+  Applying recommender.0003_tmdb_personalization... OK
+  Applying sessions.0001_initial...test_cf_and_evaluation (recommender.tests_v522.FavoritesTests.test_cf_and_evaluation) ... ok
+test_profile_signals (recommender.tests_v522.FavoritesTests.test_profile_signals) ... ok
+test_ajax (recommender.tests_v532.RemoveFavoriteTests.test_ajax) ... /tmp/v6deps/django/core/handlers/base.py:62: UserWarning: No directory at: /tmp/v6/staticfiles/
+  mw_instance = middleware(adapted_handler)
+ok
+test_get_not_allowed (recommender.tests_v532.RemoveFavoriteTests.test_get_not_allowed) ...  OK
+System check identified no issues (0 silenced).
+WARNING 2026-11-27 12:53:50,298 log Method Not Allowed (GET): /favorites/1/remove/
+ok
+test_other_user (recommender.tests_v532.RemoveFavoriteTests.test_other_user) ... ok
+test_redirect_and_idempotence (recommender.tests_v532.RemoveFavoriteTests.test_redirect_and_idempotence) ... ok
+test_cold (recommender.tests_v561.VerificationTests.test_cold) ... INFO 2026-11-27 12:53:50,360 recommendation_engine V5.4 cf candidates=0 max_score=0.0000 max_support=0
+INFO 2026-11-27 12:53:50,362 recommendation_engine V5.6 cold_start pool=6 allowed=4 selected=4 seconds=0.032
+INFO 2026-11-27 12:53:50,362 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0336
+ok
+test_history (recommender.tests_v561.VerificationTests.test_history) ... FIXTURE popular: 0.0338s ids=[1, 2, 3, 6] hybrid=False
+INFO 2026-11-27 12:53:50,367 recommendation_engine V5.4 cf candidates=0 max_score=0.0000 max_support=0
+INFO 2026-11-27 12:53:50,367 recommendation_engine V5.3.3 profile mode=history signals=1 metadata=1 languages={'en': 0.25}
+INFO 2026-11-27 12:53:50,367 recommendation_engine V5.3.1 retrieval group=(1,) source=MagicMock new=5
+INFO 2026-11-27 12:53:50,367 recommendation_engine V5.3.1 retrieval group=(1,) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,368 recommendation_engine V5.3.1 retrieval group=(1,) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,368 recommendation_engine V5.3.1 retrieval group=(1,) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,368 recommendation_engine V5.3.1 retrieval group=(1,) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,368 recommendation_engine V5.3.3 retrieval={('en', 'received'): 36, ('en', 'excluded'): 6} pool={'en': 5}
+INFO 2026-11-27 12:53:50,369 recommendation_engine V5.3.4 recovery initial_checked=5 extra_checked=0 initial_allowed=3 recovered=0
+INFO 2026-11-27 12:53:50,369 recommendation_engine V5.3.3 age_by_language={('en', 'allowed'): 3, ('en', 'restricted'): 1, ('en', 'unknown'): 1} age_seconds=0.001 unknown_language=0
+INFO 2026-11-27 12:53:50,369 recommendation_engine V5.6 diversity eligible=3 baseline=[2, 3, 6] selected=[2, 3, 6] cf_before=0 cf_after=0
+INFO 2026-11-27 12:53:50,369 recommendation_engine V5.3.2 mode=history seconds=0.004 pool_languages={'en': 5} eligible_languages={'en': 3}
+INFO 2026-11-27 12:53:50,369 recommendation_engine V5.3.1 groups=[[1]] candidates={(1,): 5} known_language=5 refresh=5 allowed={(1,): 3} selected={(1,): 3} languages={'en': 3}
+INFO 2026-11-27 12:53:50,369 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0054
+ok
+test_hybrid (recommender.tests_v561.VerificationTests.test_hybrid) ... FIXTURE history: 0.0055s ids=[2, 3, 6] hybrid=False
+INFO 2026-11-27 12:53:50,376 recommendation_engine V5.4 cf candidates=1 max_score=0.2760 max_support=2
+INFO 2026-11-27 12:53:50,376 recommendation_engine V5.3.3 profile mode=favorites signals=2 metadata=2 languages={'en': 6.0}
+INFO 2026-11-27 12:53:50,376 recommendation_engine V5.3.1 retrieval group=(1, 2) source=MagicMock new=4
+INFO 2026-11-27 12:53:50,376 recommendation_engine V5.3.1 retrieval group=(1, 2) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,376 recommendation_engine V5.3.1 retrieval group=(1, 2) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,376 recommendation_engine V5.3.1 retrieval group=(1, 2) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,376 recommendation_engine V5.3.1 retrieval group=(1, 2) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,376 recommendation_engine V5.3.1 retrieval group=(1, 2) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,376 recommendation_engine V5.5 cf_metadata id=3 in_pool=True
+INFO 2026-11-27 12:53:50,376 recommendation_engine V5.3.3 retrieval={('en', 'received'): 43, ('en', 'excluded'): 14} pool={'en': 4}
+INFO 2026-11-27 12:53:50,378 recommendation_engine V5.3.4 recovery initial_checked=4 extra_checked=0 initial_allowed=2 recovered=0
+INFO 2026-11-27 12:53:50,378 recommendation_engine V5.3.3 age_by_language={('en', 'allowed'): 2, ('en', 'restricted'): 1, ('en', 'unknown'): 1} age_seconds=0.001 unknown_language=0
+INFO 2026-11-27 12:53:50,378 recommendation_engine V5.6 diversity eligible=2 baseline=[3, 6] selected=[3, 6] cf_before=1 cf_after=1
+INFO 2026-11-27 12:53:50,378 recommendation_engine V5.3.2 mode=favorites seconds=0.005 pool_languages={'en': 4} eligible_languages={'en': 2}
+INFO 2026-11-27 12:53:50,378 recommendation_engine V5.3.1 groups=[[1, 2]] candidates={(1, 2): 4} known_language=4 refresh=3 allowed={(1, 2): 2} selected={(1, 2): 2} languages={'en': 2}
+INFO 2026-11-27 12:53:50,378 recommendation_engine V5.5 cf_candidate id=3 in_pool=True cb_score=95.373 cf_score=0.2760 support=2 hybrid_score=96.0 rank_before_age=1 age_status=allowed eligible=True selected=True
+INFO 2026-11-27 12:53:50,378 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0054
+ok
+test_single_favorite (recommender.tests_v561.VerificationTests.test_single_favorite) ... FIXTURE favorites: 0.0055s ids=[3, 6] hybrid=True
+INFO 2026-11-27 12:53:50,385 recommendation_engine V5.4 cf candidates=0 max_score=0.0000 max_support=0
+INFO 2026-11-27 12:53:50,385 recommendation_engine V5.3.3 profile mode=favorites signals=1 metadata=1 languages={'en': 3.0}
+INFO 2026-11-27 12:53:50,385 recommendation_engine V5.3.1 retrieval group=(1,) source=MagicMock new=5
+INFO 2026-11-27 12:53:50,385 recommendation_engine V5.3.1 retrieval group=(1,) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,385 recommendation_engine V5.3.1 retrieval group=(1,) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,385 recommendation_engine V5.3.1 retrieval group=(1,) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,385 recommendation_engine V5.3.1 retrieval group=(1,) source=MagicMock new=0
+INFO 2026-11-27 12:53:50,385 recommendation_engine V5.3.3 retrieval={('en', 'received'): 36, ('en', 'excluded'): 6} pool={'en': 5}
+INFO 2026-11-27 12:53:50,386 recommendation_engine V5.3.4 recovery initial_checked=5 extra_checked=0 initial_allowed=3 recovered=0
+INFO 2026-11-27 12:53:50,387 recommendation_engine V5.3.3 age_by_language={('en', 'allowed'): 3, ('en', 'restricted'): 1, ('en', 'unknown'): 1} age_seconds=0.001 unknown_language=0
+INFO 2026-11-27 12:53:50,387 recommendation_engine V5.6 diversity eligible=3 baseline=[2, 3, 6] selected=[2, 3, 6] cf_before=0 cf_after=0
+INFO 2026-11-27 12:53:50,387 recommendation_engine V5.3.2 mode=favorites seconds=0.007 pool_languages={'en': 5} eligible_languages={'en': 3}
+INFO 2026-11-27 12:53:50,387 recommendation_engine V5.3.1 groups=[[1]] candidates={(1,): 5} known_language=5 refresh=5 allowed={(1,): 3} selected={(1,): 3} languages={'en': 3}
+INFO 2026-11-27 12:53:50,387 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0074
+ok
+test_empty_not_cached (recommender.tests_v58.CacheTests.test_empty_not_cached) ... FIXTURE favorites: 0.0075s ids=[2, 3, 6] hybrid=False
+INFO 2026-11-27 12:53:50,389 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0010
+INFO 2026-11-27 12:53:50,390 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0009
+ok
+test_history_change (recommender.tests_v58.CacheTests.test_history_change) ... INFO 2026-11-27 12:53:50,393 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0018
+INFO 2026-11-27 12:53:50,395 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0016
+ok
+test_hit_and_benchmark (recommender.tests_v58.CacheTests.test_hit_and_benchmark) ... INFO 2026-11-27 12:53:50,397 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0019
+INFO 2026-11-27 12:53:50,398 recommendation_cache V5.8 recommendation_cache HIT seconds=0.0009
+ok
+test_missing_age_decision (recommender.tests_v58.CacheTests.test_missing_age_decision) ... CACHE FIXTURE mocked_compute miss=0.001941s hit=0.000979s calls=1
+INFO 2026-11-27 12:53:50,401 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0018
+INFO 2026-11-27 12:53:50,402 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0008
+ok
+test_other_user_bulk_change (recommender.tests_v58.CacheTests.test_other_user_bulk_change) ... INFO 2026-11-27 12:53:50,405 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0025
+INFO 2026-11-27 12:53:50,407 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0019
+ok
+test_own_favorite_add_remove (recommender.tests_v58.CacheTests.test_own_favorite_add_remove) ... INFO 2026-11-27 12:53:50,410 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0018
+INFO 2026-11-27 12:53:50,411 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0005
+INFO 2026-11-27 12:53:50,412 recommendation_cache V5.8 recommendation_cache HIT seconds=0.0009
+ok
+test_restricted_age_decision (recommender.tests_v58.CacheTests.test_restricted_age_decision) ... INFO 2026-11-27 12:53:50,415 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0019
+INFO 2026-11-27 12:53:50,416 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0009
+ok
+test_user_and_limit_isolation (recommender.tests_v58.CacheTests.test_user_and_limit_isolation) ... INFO 2026-11-27 12:53:50,418 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0016
+INFO 2026-11-27 12:53:50,420 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0014
+INFO 2026-11-27 12:53:50,421 recommendation_cache V5.8 recommendation_cache MISS seconds=0.0016
+ok
+test_auth_pages (recommender.tests_v60.ReleaseTests.test_auth_pages) ... ok
+test_csrf (recommender.tests_v60.ReleaseTests.test_csrf) ... WARNING 2026-11-27 12:53:50,436 log Forbidden (CSRF cookie not set.): /accounts/login/
+ok
+test_home (recommender.tests_v60.ReleaseTests.test_home) ... ok
+test_login (recommender.tests_v60.ReleaseTests.test_login) ... ok
+test_old_routes_removed (recommender.tests_v60.ReleaseTests.test_old_routes_removed) ... WARNING 2026-11-27 12:53:50,442 log Not Found: /api/model-status/
+WARNING 2026-11-27 12:53:50,444 log Not Found: /favorites/toggle/
+ok
+test_signup (recommender.tests_v60.ReleaseTests.test_signup) ... ok
+test_staff_dashboard (recommender.tests_v60.ReleaseTests.test_staff_dashboard) ... ok
+test_invalid_ids (recommender.tests_v523.IMDbLinkTests.test_invalid_ids) ... ok
+test_removed_provider_route (recommender.tests_v523.IMDbLinkTests.test_removed_provider_route) ... ok
+test_valid_ids (recommender.tests_v523.IMDbLinkTests.test_valid_ids) ... ok
+test_diagnostics_preserve_results (recommender.tests_v533.AgeDiagnosticsTests.test_diagnostics_preserve_results) ... ok
+test_api_failure_stops_recovery (recommender.tests_v534.RecoveryTests.test_api_failure_stops_recovery) ... ok
+test_certification_policy_unchanged (recommender.tests_v534.RecoveryTests.test_certification_policy_unchanged) ... ok
+test_no_recheck_unknown_or_restricted (recommender.tests_v534.RecoveryTests.test_no_recheck_unknown_or_restricted) ... ok
+test_recovery_prioritizes_unchecked_language (recommender.tests_v534.RecoveryTests.test_recovery_prioritizes_unchecked_language) ... ok
+test_groups_preserve_preferences (recommender.tests_v592.RobustTests.test_groups_preserve_preferences) ... ok
+test_mean_ci (recommender.tests_v592.RobustTests.test_mean_ci) ... ok
+test_paired (recommender.tests_v592.RobustTests.test_paired) ... ok
+test_random_empty (recommender.tests_v592.RobustTests.test_random_empty) ... ok
+test_single_seed (recommender.tests_v592.RobustTests.test_single_seed) ... ok
+test_empty (recommender.tests_v53.InterestTests.test_empty) ... ok
+test_independent_interests (recommender.tests_v53.InterestTests.test_independent_interests) ... ok
+test_similar_group (recommender.tests_v53.InterestTests.test_similar_group) ... ok
+test_diversity (recommender.tests_v531.BalanceTests.test_diversity) ... ok
+test_enrichment (recommender.tests_v531.BalanceTests.test_enrichment) ... ok
+test_no_loss (recommender.tests_v531.BalanceTests.test_no_loss) ... ok
+test_relevance_floor (recommender.tests_v531.BalanceTests.test_relevance_floor) ... ok
+test_item_branch (recommender.tests_v54.AdvancedCFTests.test_item_branch) ... ok
+test_no_evidence (recommender.tests_v54.AdvancedCFTests.test_no_evidence) ... ok
+test_seen_and_support (recommender.tests_v54.AdvancedCFTests.test_seen_and_support) ... ok
+test_single_favorite_legacy_fallback (recommender.tests_v54.AdvancedCFTests.test_single_favorite_legacy_fallback) ... ok
+test_single_neighbor_not_perfect (recommender.tests_v54.AdvancedCFTests.test_single_neighbor_not_perfect) ... ok
+test_bounds (recommender.tests_v55.AdaptiveHybridTests.test_bounds) ... ok
+test_fallback (recommender.tests_v55.AdaptiveHybridTests.test_fallback) ... ok
+test_no_cf_order (recommender.tests_v55.AdaptiveHybridTests.test_no_cf_order) ... ok
+test_positive_boost (recommender.tests_v55.AdaptiveHybridTests.test_positive_boost) ... ok
+test_priority (recommender.tests_v55.AdaptiveHybridTests.test_priority) ... ok
+test_support (recommender.tests_v55.AdaptiveHybridTests.test_support) ... ok
+test_cold_conflicting_adult (recommender.tests_v56.V56Tests.test_cold_conflicting_adult) ... ok
+test_cold_dedup (recommender.tests_v56.V56Tests.test_cold_dedup) ... ok
+test_cold_empty (recommender.tests_v56.V56Tests.test_cold_empty) ... ok
+test_cold_excluded_invalid (recommender.tests_v56.V56Tests.test_cold_excluded_invalid) ... ok
+test_collection_diversity (recommender.tests_v56.V56Tests.test_collection_diversity) ... ok
+test_floor (recommender.tests_v56.V56Tests.test_floor) ... ok
+test_limit_empty (recommender.tests_v56.V56Tests.test_limit_empty) ... ok
+test_preserves_scores (recommender.tests_v56.V56Tests.test_preserves_scores) ... ok
+test_cold (recommender.tests_v57.ExplanationTests.test_cold) ... ok
+test_favorite (recommender.tests_v57.ExplanationTests.test_favorite) ... ok
+test_history (recommender.tests_v57.ExplanationTests.test_history) ... ok
+test_hybrid (recommender.tests_v57.ExplanationTests.test_hybrid) ... ok
+test_missing_metadata (recommender.tests_v57.ExplanationTests.test_missing_metadata) ... ok
+test_no_cf (recommender.tests_v57.ExplanationTests.test_no_cf) ... ok
+test_no_mutation (recommender.tests_v57.ExplanationTests.test_no_mutation) ... ok
+test_common_trials (recommender.tests_v59.UnifiedEvaluationTests.test_common_trials) ... ok
+test_empty (recommender.tests_v59.UnifiedEvaluationTests.test_empty) ... ok
+test_invalid_k (recommender.tests_v59.UnifiedEvaluationTests.test_invalid_k) ... ok
+test_metrics (recommender.tests_v59.UnifiedEvaluationTests.test_metrics) ... ok
+test_missing_metadata (recommender.tests_v59.UnifiedEvaluationTests.test_missing_metadata) ... ok
+test_no_mutation (recommender.tests_v59.UnifiedEvaluationTests.test_no_mutation) ... ok
+test_invalid (recommender.tests_v591.SyntheticTests.test_invalid) ... ok
+test_reproducible (recommender.tests_v591.SyntheticTests.test_reproducible) ... ok
+test_summary (recommender.tests_v591.SyntheticTests.test_summary) ... ok
+test_valid_preferences (recommender.tests_v591.SyntheticTests.test_valid_preferences) ... ok
+
+----------------------------------------------------------------------
+Ran 81 tests in 0.233s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Summary: total=81 PASS=81 FAIL=0 ERROR=0 SKIP=0 other=0

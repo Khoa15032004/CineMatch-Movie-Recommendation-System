@@ -1,0 +1,25 @@
+{% extends 'recommender/account_base.html' %}
+{% block title %}Phim yêu thích{% endblock %}
+{% block content %}
+<h1>♥ Phim yêu thích (<span id="favorite-count">{{ favorites|length }}</span>)</h1>
+<p id="favorite-message" role="status" aria-live="polite"></p>
+<div id="favorite-list" class="grid favorite-grid">
+{% for item in favorites %}<article class="movie favorite-card">
+{% if item.tmdb_id %}<a class="favorite-poster" href="{% url 'recommender:tmdb_detail' item.tmdb_id %}">{% else %}<div class="favorite-poster">{% endif %}
+{% if item.poster_path %}<img loading="lazy" src="https://image.tmdb.org/t/p/w342{{ item.poster_path }}" alt="Poster {{ item.movie_title }}">{% else %}<div class="poster-placeholder">Chưa có poster</div>{% endif %}
+{% if item.tmdb_id %}</a>{% else %}</div>{% endif %}
+<form class="favorite-remove" method="post" action="{% url 'recommender:remove_favorite' item.pk %}">{% csrf_token %}<button type="submit" aria-label="Bỏ yêu thích {{ item.movie_title }}" title="Bỏ yêu thích">♥</button></form>
+<div class="info"><strong>{{ item.movie_title }}</strong>{% if item.tmdb_id %}<a class="detail-link" href="{% url 'recommender:tmdb_detail' item.tmdb_id %}">Xem chi tiết →</a>{% else %}<span class="muted">Dữ liệu cũ</span>{% endif %}</div></article>{% endfor %}</div>
+<div class="panel" id="favorite-empty" {% if favorites %}hidden{% endif %}>Bạn chưa lưu phim nào. <a href="{% url 'recommender:tmdb_browse' %}">Khám phá phim →</a></div>
+<script>
+document.getElementById('favorite-list').addEventListener('submit', async function(e) {
+  e.preventDefault(); const form=e.target, button=form.querySelector('button'), message=document.getElementById('favorite-message');
+  if(button.disabled) return; button.disabled=true;
+  try { const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'X-Requested-With':'XMLHttpRequest'},credentials:'same-origin'});
+    if(!response.ok || response.redirected) throw Error(); const data=await response.json(); if(!data.ok) throw Error();
+    form.closest('.favorite-card').remove(); document.getElementById('favorite-count').textContent=document.querySelectorAll('#favorite-list .favorite-card').length;
+    document.getElementById('favorite-empty').hidden=!!document.querySelector('#favorite-list .favorite-card'); message.textContent='Đã xóa phim yêu thích.';
+  } catch(error) {message.textContent='Không thể xác nhận thao tác. Vui lòng thử lại hoặc tải lại trang.'; button.disabled=false;}
+});
+</script>
+{% endblock %}

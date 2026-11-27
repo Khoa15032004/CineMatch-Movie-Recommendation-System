@@ -1,0 +1,17 @@
+asgiref==3.13.0
+brotli==1.2.1
+certifi==2026.11.20
+charset-normalizer==3.5.2
+Django==6.0.4
+gunicorn==23.0.0
+idna==3.20
+packaging==26.3
+python-dateutil==4.0.0
+RapidFuzz==3.14.6
+requests==2.34.2
+sqlparse==0.6.1
+symspellpy==6.10.2
+tzdata==2026.6
+urllib3==2.8.0
+whitenoise==6.11.0
+wordninja==2.0.0

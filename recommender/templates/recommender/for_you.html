@@ -1,0 +1,16 @@
+{% extends 'recommender/tmdb_base.html' %}
+{% block title %}Gợi ý dành cho bạn{% endblock %}
+{% block content %}
+<h1>✨ Gợi ý dành cho bạn</h1>
+<p class="muted">Khám phá những bộ phim được chọn theo sở thích của bạn.</p>
+{% if error %}<p class="error">{{ error }}</p>{% else %}
+{% if cold_start %}<p class="notice">Hãy lưu phim yêu thích để nhận gợi ý riêng.</p>{% elif mode == "history" %}<p class="muted">Gợi ý dựa trên phim bạn đã xem chi tiết.</p>{% endif %}
+<div class="grid">
+{% for item in recommendations %}
+<a class="movie" href="{% url 'recommender:tmdb_detail' item.movie.id %}">
+{% if item.movie.poster_path %}<img loading="lazy" src="https://image.tmdb.org/t/p/w342{{ item.movie.poster_path }}" alt="Poster {{ item.movie.title }}">{% endif %}
+<div class="info"><strong>{{ item.movie.title }}</strong><span class="muted">★ {{ item.movie.vote_average|floatformat:1 }}</span><p class="recommendation-reason" title="{{ item.reason }}">{{ item.reason|truncatechars:95 }}</p></div></a>
+{% empty %}<p>Chưa có phim gợi ý. Hãy khám phá và lưu thêm phim yêu thích.</p>{% endfor %}
+</div>{% endif %}
+<p class="muted section">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+{% endblock %}

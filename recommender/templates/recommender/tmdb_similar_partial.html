@@ -1,0 +1,16 @@
+
+{% if error %}
+
+    <p class="error">{{ error }}</p>
+
+{% elif similar %}
+
+    {% include 'recommender/tmdb_cards.html' with films=similar %}
+
+{% else %}
+
+    <p class="muted">
+        Chưa tìm được phim tương tự phù hợp.
+    </p>
+
+{% endif %}
